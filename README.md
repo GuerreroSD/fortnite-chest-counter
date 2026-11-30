@@ -25,7 +25,7 @@ If you're hunting for the token and you've already lost count of how many chests
 
 ### Option A: Executable (no Python needed)
 
-1. Download **[ContadorCofres-v1.0.0-windows.zip](https://github.com/GuerreroSD/contador-cofres-fortnite/releases/latest)** and extract it anywhere you like (or build it yourself, see [Building](#building)).
+1. Download **[ContadorCofres-v1.0.0-windows.zip](https://github.com/GuerreroSD/fortnite-chest-counter/releases/latest)** and extract it anywhere you like (or build it yourself, see [Building](#building)).
 2. Double-click `ContadorCofres.exe` **just once**.
 3. A *"¡Listo!"* ("Done!") message appears. From then on the counter opens by itself every time you launch Fortnite, even after restarting your PC.
 
