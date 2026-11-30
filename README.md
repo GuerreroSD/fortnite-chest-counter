@@ -2,6 +2,14 @@
 
 Contador automático de cofres abiertos en Fortnite que funciona **mirando la pantalla**: no lee la memoria del juego, no inyecta nada y no toca archivos de Fortnite. Muestra una pequeña ventana flotante con los cofres de la partida y el total histórico, y se abre sola cada vez que inicias el juego.
 
+## ¡Sí se puede conseguir el token!
+
+![Token de acceso a la tienda pirata conseguido con el contador](imagenes/token.png)
+
+Después de **4113 cofres** (230 en esta última partida) por fin salió: **YOU FOUND PIRATE SHOP ACCESS**. El contador de la esquina superior izquierda llevó la cuenta de cada uno.
+
+Si estás en la búsqueda del token y ya perdiste la cuenta de cuántos cofres llevas abiertos, no te rindas. Es pura suerte y puede tardar muchísimo, pero sale. Sigue abriendo cofres, que el tuyo también va a llegar. 🏴‍☠️
+
 ## Características
 
 - **Detección automática** del aviso del cofre ("E ABRIR") usando reconocimiento de imagen (OpenCV).
