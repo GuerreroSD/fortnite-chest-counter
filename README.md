@@ -14,7 +14,7 @@ If you're hunting for the token and you've already lost count of how many chests
 
 ## Features
 
-- **Automatic detection** of the chest prompt ("E OPEN") using image recognition (OpenCV).
+- **Automatic detection** of the chest prompt ("E SEARCH") using image recognition (OpenCV).
 - **Opens and closes by itself** together with Fortnite.
 - **Starts with Windows** with no delay (scheduled task at logon).
 - **Match counter and all-time total**, saved between sessions.
@@ -43,11 +43,11 @@ python app.py
 
 1. In Fortnite, walk up to a **closed chest** until the prompt to open it appears.
 2. Press **F6**: the screen freezes.
-3. Drag a tight rectangle over **"E OPEN"** (just the text, not the chest).
+3. Drag a tight rectangle over **"E SEARCH"** (just the text, not the chest). If your game is in another language, select that prompt instead (for example "E ABRIR" in Spanish).
 
 The calibration is saved to `plantilla_cofre.png` and you don't need to repeat it.
 
-> The repository includes a `plantilla_cofre.png` already calibrated for **1920×1080**. If you play at that resolution, copy it next to `ContadorCofres.exe` (or leave it next to `app.py` if you use Python) and you can skip calibration. At other resolutions, calibrate with F6.
+> The repository includes a `plantilla_cofre.png` already calibrated for **1920×1080 with the game in English** ("E SEARCH"). If you play with that setup, copy it next to `ContadorCofres.exe` (or leave it next to `app.py` if you use Python) and you can skip calibration. With a different resolution or language, calibrate with F6.
 
 > Run Fortnite in **"Windowed Fullscreen"** mode so the counter window shows on top of the game.
 
@@ -81,7 +81,7 @@ A background **watcher** checks every 5 seconds whether `FortniteClient-Win64-Sh
 | `contador_cofres.py` | Counter window and screen detection |
 | `vigilar_fortnite.pyw` | Watcher: detects Fortnite and sets up auto-start |
 | `build.bat` | Builds the `ContadorCofres/` folder with the executable |
-| `plantilla_cofre.png` | Calibration template for 1920×1080 |
+| `plantilla_cofre.png` | Calibration template (1920×1080, English) |
 
 Files the program creates (next to the `.exe`):
 
