@@ -8,5 +8,5 @@ python -m PyInstaller --noconfirm --onedir --windowed --name ContadorCofres --pa
   --workpath build\work --specpath build --distpath build\dist app.py
 if errorlevel 1 (pause & exit /b 1)
 robocopy build\dist\ContadorCofres ContadorCofres /E /NFL /NDL /NJH /NJS >nul
-echo Listo: ContadorCofres\ContadorCofres.exe
+echo Done: ContadorCofres\ContadorCofres.exe
 pause

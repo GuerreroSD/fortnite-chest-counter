@@ -1,134 +1,137 @@
-# Contador de Cofres para Fortnite
+# Fortnite Chest Counter
 
-Contador automático de cofres abiertos en Fortnite que funciona **mirando la pantalla**: no lee la memoria del juego, no inyecta nada y no toca archivos de Fortnite. Muestra una pequeña ventana flotante con los cofres de la partida y el total histórico, y se abre sola cada vez que inicias el juego.
+Automatic counter for the chests you open in Fortnite. It works **by watching the screen**: it doesn't read the game's memory, inject anything or touch any Fortnite files. A small floating window shows the chests opened this match and your all-time total, and it opens on its own every time you launch the game.
 
-## ¡Sí se puede conseguir el token!
+> The app's interface is in Spanish ("Total histórico" = all-time total).
 
-![Token de acceso a la tienda pirata conseguido con el contador](imagenes/token.png)
+## Yes, you can get the token!
 
-Después de **4113 cofres** (230 en esta última partida) por fin salió: **YOU FOUND PIRATE SHOP ACCESS**. El contador de la esquina superior izquierda llevó la cuenta de cada uno.
+![Pirate Shop Access token found while using the counter](images/token.png)
 
-Si estás en la búsqueda del token y ya perdiste la cuenta de cuántos cofres llevas abiertos, no te rindas. Es pura suerte y puede tardar muchísimo, pero sale. Sigue abriendo cofres, que el tuyo también va a llegar. 🏴‍☠️
+After **4113 chests** (230 in this last match) it finally dropped: **YOU FOUND PIRATE SHOP ACCESS**. The counter in the top-left corner kept track of every single one.
 
-## Características
+If you're hunting for the token and you've already lost count of how many chests you've opened, don't give up. It's pure luck and it can take a long time, but it does drop. Keep opening chests, yours is coming too. 🏴‍☠️
 
-- **Detección automática** del aviso del cofre ("E ABRIR") usando reconocimiento de imagen (OpenCV).
-- **Se abre y se cierra solo** junto con Fortnite.
-- **Arranca con Windows** sin retraso (tarea programada al iniciar sesión).
-- **Contador de partida y total histórico**, que se guarda entre sesiones.
-- **Compatible con OBS**: escribe `cofres.txt` con el texto `Cofres: N`, para mostrarlo en stream con una fuente de texto.
-- **Ventana flotante** semitransparente, siempre visible y que se puede arrastrar.
+## Features
 
-## Instalación
+- **Automatic detection** of the chest prompt ("E OPEN") using image recognition (OpenCV).
+- **Opens and closes by itself** together with Fortnite.
+- **Starts with Windows** with no delay (scheduled task at logon).
+- **Match counter and all-time total**, saved between sessions.
+- **OBS-friendly**: writes `cofres.txt` with the text `Cofres: N`, so you can show it on stream with a text source.
+- **Floating window**: semi-transparent, always on top and draggable.
 
-### Opción A: Ejecutable (no necesita Python)
+## Installation
 
-1. Descarga **[ContadorCofres-v1.0.0-windows.zip](https://github.com/GuerreroSD/contador-cofres-fortnite/releases/latest)** y descomprímelo donde quieras (o compílalo tú, ver [Compilar](#compilar)).
-2. Haz doble clic en `ContadorCofres.exe` **una sola vez**.
-3. Aparece el mensaje *"¡Listo!"*. Desde ahí el contador se abre solo cada vez que abras Fortnite, también después de reiniciar el PC.
+### Option A: Executable (no Python needed)
 
-> Si Windows muestra "Windows protegió tu PC", haz clic en **Más información → Ejecutar de todas formas** (el programa no tiene firma digital).
-> Si Windows Defender lo borra (es un falso positivo común de PyInstaller), agrega la carpeta `ContadorCofres` como exclusión en *Seguridad de Windows → Protección antivirus → Exclusiones*.
+1. Download **[ContadorCofres-v1.0.0-windows.zip](https://github.com/GuerreroSD/contador-cofres-fortnite/releases/latest)** and extract it anywhere you like (or build it yourself, see [Building](#building)).
+2. Double-click `ContadorCofres.exe` **just once**.
+3. A *"¡Listo!"* ("Done!") message appears. From then on the counter opens by itself every time you launch Fortnite, even after restarting your PC.
 
-### Opción B: Desde el código con Python
+> If Windows shows "Windows protected your PC", click **More info → Run anyway** (the program isn't digitally signed).
+> If Windows Defender deletes it (a common PyInstaller false positive), add the `ContadorCofres` folder as an exclusion in *Windows Security → Virus & threat protection → Exclusions*.
+
+### Option B: From source with Python
 
 ```bash
-pip install mss opencv-python numpy pillow pynput
+pip install -r requirements.txt
 python app.py
 ```
 
-## Primer uso: calibrar
+## First run: calibration
 
-1. En Fortnite, acércate a un **cofre cerrado** hasta que aparezca el aviso para abrirlo.
-2. Presiona **F6**: se congela la pantalla.
-3. Arrastra un rectángulo ajustado sobre **"E ABRIR"** (solo el texto, sin el cofre).
+1. In Fortnite, walk up to a **closed chest** until the prompt to open it appears.
+2. Press **F6**: the screen freezes.
+3. Drag a tight rectangle over **"E OPEN"** (just the text, not the chest).
 
-La calibración se guarda en `plantilla_cofre.png` y no hay que repetirla.
+The calibration is saved to `plantilla_cofre.png` and you don't need to repeat it.
 
-> El repositorio incluye una `plantilla_cofre.png` ya calibrada para **1920×1080**. Si juegas en esa resolución, cópiala junto a `ContadorCofres.exe` (o déjala junto a `app.py` si usas Python) y te puedes saltar la calibración. En otras resoluciones, calibra con F6.
+> The repository includes a `plantilla_cofre.png` already calibrated for **1920×1080**. If you play at that resolution, copy it next to `ContadorCofres.exe` (or leave it next to `app.py` if you use Python) and you can skip calibration. At other resolutions, calibrate with F6.
 
-> Usa Fortnite en modo **"Pantalla completa en ventana"** para que la ventana del contador se vea encima del juego.
+> Run Fortnite in **"Windowed Fullscreen"** mode so the counter window shows on top of the game.
 
-## Controles
+## Controls
 
-| Tecla | Acción |
+| Key | Action |
 |---|---|
-| **F5** | Pausar / reanudar la detección automática |
-| **F6** | Calibrar |
-| **F7** | Restar 1 cofre (corrección) |
-| **F8** | Sumar 1 cofre (manual) |
-| **F9** | Reiniciar el contador de la partida |
-| **F10** / clic derecho | Cerrar el contador |
-| Arrastrar con el mouse | Mover la ventana |
+| **F5** | Pause / resume automatic detection |
+| **F6** | Calibrate |
+| **F7** | Subtract 1 chest (correction) |
+| **F8** | Add 1 chest (manual) |
+| **F9** | Reset the match counter |
+| **F10** / right-click | Close the counter |
+| Drag with the mouse | Move the window |
 
-La línea pequeña de la ventana muestra el estado de la detección: el parecido con el aviso (0 a 1), si el aviso está visible y si se presionó **E**.
+The small line at the bottom of the window shows the detection status: how closely the screen matches the prompt (0 to 1), whether the prompt is visible and whether **E** was pressed.
 
-## Cómo funciona
+## How it works
 
-1. Captura la zona central de la pantalla unas 15 veces por segundo (`mss`).
-2. Deja solo los píxeles blancos (las letras del aviso) y busca la plantilla calibrada con `cv2.matchTemplate`.
-3. Si el aviso estaba visible, presionaste **E** y el aviso desaparece en menos de 3 segundos, cuenta **+1 cofre**.
+1. It captures the center of the screen about 15 times per second (`mss`).
+2. It keeps only the white pixels (the prompt's letters) and looks for the calibrated template with `cv2.matchTemplate`.
+3. If the prompt was visible, you pressed **E** and the prompt disappears within 3 seconds, it counts **+1 chest**.
 
-Un **vigilante** en segundo plano revisa cada 5 segundos si `FortniteClient-Win64-Shipping*.exe` está corriendo: abre el contador cuando inicias el juego y lo cierra cuando lo cierras. Si el contador se cae por un error, lo vuelve a abrir (hasta 3 veces). Si lo cierras con F10, respeta tu decisión hasta la próxima partida.
+A background **watcher** checks every 5 seconds whether `FortniteClient-Win64-Shipping*.exe` is running: it opens the counter when you launch the game and closes it when you quit. If the counter crashes, the watcher reopens it (up to 3 times). If you close it with F10, it leaves it closed until your next session.
 
-## Archivos
+## Files
 
-| Archivo | Descripción |
+| File | Description |
 |---|---|
-| `app.py` | Punto de entrada del ejecutable (decide qué modo ejecutar) |
-| `contador_cofres.py` | Ventana del contador y detección por pantalla |
-| `vigilar_fortnite.pyw` | Vigilante: detecta Fortnite e instala el inicio automático |
-| `compilar.bat` | Genera la carpeta `ContadorCofres/` con el ejecutable |
+| `app.py` | Entry point of the executable (picks which mode to run) |
+| `contador_cofres.py` | Counter window and screen detection |
+| `vigilar_fortnite.pyw` | Watcher: detects Fortnite and sets up auto-start |
+| `build.bat` | Builds the `ContadorCofres/` folder with the executable |
+| `plantilla_cofre.png` | Calibration template for 1920×1080 |
 
-Archivos que genera el programa (junto al `.exe`):
+Files the program creates (next to the `.exe`):
 
-| Archivo | Descripción |
+| File | Description |
 |---|---|
-| `cofres_data.json` | Total histórico |
-| `cofres.txt` | Texto para OBS |
-| `plantilla_cofre.png` | Calibración |
-| `vigilante.log` / `contador_error.log` | Registros para diagnóstico |
+| `cofres_data.json` | All-time total |
+| `cofres.txt` | Text for OBS |
+| `plantilla_cofre.png` | Calibration |
+| `vigilante.log` / `contador_error.log` | Logs for troubleshooting |
 
-## Opciones de línea de comandos
+## Command-line options
 
 ```text
-ContadorCofres.exe                 Abre el contador (la primera vez, además instala el inicio automático)
-ContadorCofres.exe --probar        Diagnóstico
-ContadorCofres.exe --instalar      Fuerza la instalación del inicio automático
-ContadorCofres.exe --desinstalar   Quita el inicio automático
+ContadorCofres.exe                 Opens the counter (the first time, it also sets up auto-start)
+ContadorCofres.exe --probar        Diagnostics
+ContadorCofres.exe --instalar      Forces the auto-start setup
+ContadorCofres.exe --desinstalar   Removes auto-start
 ```
 
-Dentro de la carpeta del programa también están `Diagnostico.bat` y `Quitar de inicio.bat`.
+The program folder also contains `Diagnostico.bat` (diagnostics) and `Quitar de inicio.bat` (remove from startup).
 
-## Compilar
+## Building
 
-Requiere Python 3.11+ en Windows:
+Requires Python 3.11+ on Windows:
 
 ```bash
-pip install mss opencv-python numpy pillow pynput pyinstaller
-compilar.bat
+pip install -r requirements.txt pyinstaller
+build.bat
 ```
 
-El resultado queda en `ContadorCofres/`. Puedes mover esa carpeta a donde quieras; después de moverla, abre el `.exe` una vez para actualizar el inicio automático.
+The result goes to `ContadorCofres/`. You can move that folder anywhere; after moving it, open the `.exe` once to update auto-start.
 
-## Configuración
+## Settings
 
-Al principio de `contador_cofres.py` puedes ajustar:
+At the top of `contador_cofres.py` you can change:
 
-| Variable | Por defecto | Descripción |
+| Variable | Default | Description |
 |---|---|---|
-| `TECLA_INTERACTUAR` | `"e"` | Tecla para abrir cofres |
-| `UMBRAL` | `0.80` | Parecido mínimo para considerar visible el aviso |
-| `FPS` | `15` | Capturas por segundo |
-| `ESCALA` | `1.0` | Bájalo a `0.5` si el PC va lento |
-| `REQUERIR_TECLA` | `True` | `False` para jugar con mando (cuenta cuando el aviso desaparece) |
-| `MONITOR` | `1` | Monitor donde está el juego |
+| `TECLA_INTERACTUAR` | `"e"` | Key used to open chests |
+| `UMBRAL` | `0.80` | Minimum match score to consider the prompt visible |
+| `FPS` | `15` | Captures per second |
+| `ESCALA` | `1.0` | Lower it to `0.5` if your PC is slow |
+| `REQUERIR_TECLA` | `True` | `False` to play with a controller (counts when the prompt disappears) |
+| `MONITOR` | `1` | Monitor the game is on |
 
-## Desinstalar
+## Uninstall
 
-1. Ejecuta `Quitar de inicio.bat` (o `ContadorCofres.exe --desinstalar`).
-2. Borra la carpeta `ContadorCofres`.
+1. Run `Quitar de inicio.bat` (or `ContadorCofres.exe --desinstalar`).
+2. Delete the `ContadorCofres` folder.
 
-## Aviso
+## Disclaimer
 
-Proyecto personal sin relación con Epic Games. Solo captura la pantalla y escucha el teclado, igual que un programa de grabación o de stream. Úsalo bajo tu propia responsabilidad.
+Personal project, not affiliated with Epic Games. It only captures the screen and listens to the keyboard, just like recording or streaming software. Use it at your own risk.
